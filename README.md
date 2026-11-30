@@ -20,6 +20,7 @@ form with "Recurrent" ticked and the title pre-filled.
 | **Project** | The first Field Service project of the company, as the native Field Service default. |
 | **Technicians, start, duration** | The task is planned from *Start* to *Start + Duration*. |
 | **Recurrence presets** | One-time visit, Every week, Every 2 weeks, Every month, or Custom (every N days/weeks/months/years), forever or until a date. It uses the **native task recurrence**: the next visit is created when the current one is closed. |
+| **Several visits a week** | On weekly recurrences (every week, every 2 weeks, or custom in weeks) choose the days, e.g. Monday and Thursday. One dialog schedules one recurring visit per day, each with its own native recurrence, same address, technicians, duration and notes. The first visit of each day is the first such day from *Start*, at the same time. |
 | **No surprise at confirmation** | If the project does not allow recurring tasks, the dialog says so before confirming: a Project administrator gets it enabled on schedule; anyone else is told to ask for it, and nothing is created. |
 | **No duplicates by mistake** | If the customer already has recurring visits in progress, the dialog warns and opens them. |
 | **Bilingual** | English + Spanish (`i18n/es.po`). |
@@ -29,6 +30,8 @@ form with "Recurrent" ticked and the title pre-filled.
 - It does not change the native task form, the recurrence engine or the planning views.
 - It does not create several future visits at once: the native recurrence creates the next visit when
   the current one is done or cancelled.
+- It does not tie the visits of the same week together: each chosen day is its own recurrence, closed
+  and cancelled on its own.
 
 ## Producer product
 

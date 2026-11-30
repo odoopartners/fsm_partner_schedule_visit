@@ -7,6 +7,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tests import Form, TransactionCase, tagged
 
 from odoo.addons.mail.tests.common import mail_new_test_user
+from odoo.addons.fsm_partner_schedule_visit.wizard.fsm_schedule_visit_wizard import WEEKDAY_FIELDS
 
 
 @tagged('post_install', '-at_install')
@@ -172,3 +173,49 @@ class TestScheduleVisit(TransactionCase):
         self.assertTrue(wizard.name.endswith(' - Visit'))
         task = self.env['project.task'].browse(wizard.action_schedule()['res_id'])
         self.assertEqual(task.partner_id, self.branch)
+
+    def _start_weekday(self, user):
+        return fields.Datetime.context_timestamp(self.env['res.users'].with_user(user), self.start).weekday()
+
+    def test_weekday_follows_start_date(self):
+        """With one day chosen, the day of the week is the one of the start date."""
+        wizard = self._wizard(self.technician, frequency='weekly')
+        start_day = WEEKDAY_FIELDS[self._start_weekday(self.technician)]
+        self.assertEqual([day for day in WEEKDAY_FIELDS if wizard[day]], [start_day])
+        self.assertEqual(wizard._get_visit_starts(), [self.start])
+
+    def test_twice_a_week_creates_one_recurring_visit_per_day(self):
+        """Visiting twice a week takes one dialog: one native recurrence per chosen day."""
+        self.project.allow_recurring_tasks = True
+        first_day = self._start_weekday(self.technician)
+        second_day = (first_day + 3) % 7
+        wizard = self._wizard(self.technician, frequency='weekly', **{WEEKDAY_FIELDS[second_day]: True})
+        self.assertEqual(wizard.visits_per_period, 2)
+        wizard.user_ids = self.technician
+        action = wizard.action_schedule()
+        tasks = self.env['project.task'].search(action['domain'], order='planned_date_begin')
+        self.assertEqual(len(tasks), 2)
+        self.assertEqual(tasks.mapped('planned_date_begin'), [self.start, self.start + timedelta(days=3)])
+        self.assertEqual(tasks.mapped('date_deadline'),
+                         [self.start + timedelta(hours=1), self.start + timedelta(days=3, hours=1)])
+        self.assertEqual(len(tasks.recurrence_id), 2, "Each day is its own recurrence")
+        self.assertEqual(set(tasks.recurrence_id.mapped('repeat_unit')), {'week'})
+        self.assertEqual(tasks.partner_id, self.customer)
+        self.assertEqual(tasks.user_ids, self.technician)
+
+        tasks[1].write({'state': '1_done'})
+        following = tasks[1].recurrence_id.task_ids - tasks[1]
+        self.assertEqual(following.planned_date_begin, self.start + timedelta(days=10))
+
+    def test_weekly_needs_a_day(self):
+        wizard = self._wizard(self.technician, frequency='weekly')
+        with self.assertRaises(ValidationError):
+            wizard.write(dict.fromkeys(WEEKDAY_FIELDS, False))
+
+    def test_monthly_ignores_weekdays(self):
+        """Weekdays only apply to weekly recurrences: a monthly visit is a single series."""
+        self.project.allow_recurring_tasks = True
+        wizard = self._wizard(self.technician, frequency='monthly')
+        wizard.write(dict.fromkeys(WEEKDAY_FIELDS, True))
+        self.assertFalse(wizard.is_weekly)
+        self.assertEqual(wizard._get_visit_starts(), [self.start])

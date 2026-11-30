@@ -35,6 +35,12 @@ msgid "Can Enable Recurrence"
 msgstr "Puede activar la recurrencia"
 
 #. module: fsm_partner_schedule_visit
+#. odoo-python
+#: code:addons/fsm_partner_schedule_visit/wizard/fsm_schedule_visit_wizard.py:0
+msgid "Choose at least one day of the week for the visit."
+msgstr "Elija al menos un día de la semana para la visita."
+
+#. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__commercial_partner_id
 msgid "Commercial Entity"
 msgstr "Entidad comercial"
@@ -131,10 +137,20 @@ msgid "Frequency"
 msgstr "Frecuencia"
 
 #. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__fri
+msgid "Fri"
+msgstr "Vie"
+
+#. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__id
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_res_partner__id
 msgid "ID"
 msgstr "ID"
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__is_weekly
+msgid "Is Weekly"
+msgstr "Es semanal"
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__write_uid
@@ -145,6 +161,11 @@ msgstr "Última actualización por"
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__mon
+msgid "Mon"
+msgstr "Lun"
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields.selection,name:fsm_partner_schedule_visit.selection__fsm_schedule_visit_wizard__repeat_unit__month
@@ -166,6 +187,20 @@ msgstr "Notas para el técnico"
 #: model_terms:ir.ui.view,arch_db:fsm_partner_schedule_visit.fsm_schedule_visit_wizard_view_form
 msgid "Notes for the technician..."
 msgstr "Notas para el técnico..."
+
+#. module: fsm_partner_schedule_visit
+#: model_terms:ir.ui.view,arch_db:fsm_partner_schedule_visit.fsm_schedule_visit_wizard_view_form
+msgid "On"
+msgstr "Los días"
+
+#. module: fsm_partner_schedule_visit
+#: model_terms:ir.ui.view,arch_db:fsm_partner_schedule_visit.fsm_schedule_visit_wizard_view_form
+msgid ""
+"One recurring visit is scheduled for each chosen day, with the same address,"
+" technicians and notes."
+msgstr ""
+"Se programa una visita recurrente por cada día elegido, con la misma "
+"dirección, técnicos y notas."
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields.selection,name:fsm_partner_schedule_visit.selection__fsm_schedule_visit_wizard__frequency__once
@@ -228,6 +263,11 @@ msgid "Repeat Until"
 msgstr "Repetir hasta"
 
 #. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__sat
+msgid "Sat"
+msgstr "Sáb"
+
+#. module: fsm_partner_schedule_visit
 #: model_terms:ir.ui.view,arch_db:fsm_partner_schedule_visit.fsm_schedule_visit_wizard_view_form
 msgid "Schedule"
 msgstr "Programar"
@@ -243,6 +283,12 @@ msgstr "Programar visita de servicio externo"
 #: model_terms:ir.ui.view,arch_db:fsm_partner_schedule_visit.fsm_schedule_visit_wizard_view_form
 msgid "Schedule Visit"
 msgstr "Programar visita"
+
+#. module: fsm_partner_schedule_visit
+#. odoo-python
+#: code:addons/fsm_partner_schedule_visit/wizard/fsm_schedule_visit_wizard.py:0
+msgid "Scheduled visits"
+msgstr "Visitas programadas"
 
 #. module: fsm_partner_schedule_visit
 #. odoo-python
@@ -265,6 +311,11 @@ msgid ""
 msgstr ""
 "Inicio de la visita de servicio externo abierta más próxima planificada para"
 " este cliente o cualquiera de sus contactos y direcciones."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__sun
+msgid "Sun"
+msgstr "Dom"
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__user_ids
@@ -322,9 +373,19 @@ msgstr ""
 "una visita única."
 
 #. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__thu
+msgid "Thu"
+msgstr "Jue"
+
+#. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__name
 msgid "Title"
 msgstr "Título"
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__tue
+msgid "Tue"
+msgstr "Mar"
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields.selection,name:fsm_partner_schedule_visit.selection__fsm_schedule_visit_wizard__repeat_type__until
@@ -335,6 +396,16 @@ msgstr "Hasta"
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__address_id
 msgid "Visit Address"
 msgstr "Dirección de la visita"
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__visits_per_period
+msgid "Visits Per Period"
+msgstr "Visitas por periodo"
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__wed
+msgid "Wed"
+msgstr "Mié"
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields.selection,name:fsm_partner_schedule_visit.selection__fsm_schedule_visit_wizard__repeat_unit__week

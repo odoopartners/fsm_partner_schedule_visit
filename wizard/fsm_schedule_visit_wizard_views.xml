@@ -42,10 +42,25 @@
                             <field name="repeat_interval" class="oe_inline" required="frequency == 'custom'"/>
                             <field name="repeat_unit" class="oe_inline" required="frequency == 'custom'"/>
                         </div>
+                        <label string="On" for="mon" invisible="not is_weekly"/>
+                        <div class="d-flex flex-wrap gap-2" invisible="not is_weekly">
+                            <span class="d-inline-flex gap-1"><field name="mon" nolabel="1"/><label for="mon"/></span>
+                            <span class="d-inline-flex gap-1"><field name="tue" nolabel="1"/><label for="tue"/></span>
+                            <span class="d-inline-flex gap-1"><field name="wed" nolabel="1"/><label for="wed"/></span>
+                            <span class="d-inline-flex gap-1"><field name="thu" nolabel="1"/><label for="thu"/></span>
+                            <span class="d-inline-flex gap-1"><field name="fri" nolabel="1"/><label for="fri"/></span>
+                            <span class="d-inline-flex gap-1"><field name="sat" nolabel="1"/><label for="sat"/></span>
+                            <span class="d-inline-flex gap-1"><field name="sun" nolabel="1"/><label for="sun"/></span>
+                        </div>
                         <field name="repeat_type"/>
                         <field name="repeat_until" invisible="repeat_type != 'until'" required="frequency != 'once' and repeat_type == 'until'"/>
                     </group>
                 </group>
+                <div class="alert alert-light mb-2" role="status" invisible="visits_per_period &lt; 2">
+                    One recurring visit is scheduled for each chosen day, with the same address, technicians and notes.
+                </div>
+                <field name="is_weekly" invisible="1"/>
+                <field name="visits_per_period" invisible="1"/>
                 <field name="project_allows_recurrence" invisible="1"/>
                 <field name="can_enable_recurrence" invisible="1"/>
                 <field name="description" placeholder="Notes for the technician..."/>
