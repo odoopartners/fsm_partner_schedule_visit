@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="fsm_schedule_visit_wizard_view_form" model="ir.ui.view">
+        <field name="name">fsm.schedule.visit.wizard.form</field>
+        <field name="model">fsm.schedule.visit.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Schedule Visit">
+                <div class="alert alert-warning d-flex align-items-center gap-1" role="alert" invisible="not existing_visit_count">
+                    <span>This customer already has recurring visits in progress:</span>
+                    <field name="existing_visit_count" class="fw-bold"/>
+                    <button name="action_open_existing_visits" type="object" string="Open them" class="btn btn-link p-0"/>
+                </div>
+                <div class="alert alert-info" role="alert" invisible="frequency == 'once' or project_allows_recurrence or not can_enable_recurrence">
+                    Recurring tasks are not enabled on this project yet: they will be enabled when you schedule the visit.
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="frequency == 'once' or project_allows_recurrence or can_enable_recurrence">
+                    This project does not allow recurring tasks. Ask a Project administrator to enable "Recurring Tasks" in its settings, or schedule a one-time visit.
+                </div>
+                <group>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="commercial_partner_id" invisible="1"/>
+                        <field name="address_id" options="{'no_create': True}"/>
+                        <field name="name"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="project_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="user_ids" widget="many2many_avatar_user" options="{'no_create': True}"/>
+                        <field name="planned_date_begin"/>
+                        <field name="duration" widget="float_time"/>
+                    </group>
+                </group>
+                <group string="Recurrence">
+                    <group>
+                        <field name="frequency" widget="radio"/>
+                    </group>
+                    <group invisible="frequency == 'once'">
+                        <label for="repeat_interval" invisible="frequency != 'custom'"/>
+                        <div class="d-flex gap-2" invisible="frequency != 'custom'">
+                            <field name="repeat_interval" class="oe_inline" required="frequency == 'custom'"/>
+                            <field name="repeat_unit" class="oe_inline" required="frequency == 'custom'"/>
+                        </div>
+                        <field name="repeat_type"/>
+                        <field name="repeat_until" invisible="repeat_type != 'until'" required="frequency != 'once' and repeat_type == 'until'"/>
+                    </group>
+                </group>
+                <field name="project_allows_recurrence" invisible="1"/>
+                <field name="can_enable_recurrence" invisible="1"/>
+                <field name="description" placeholder="Notes for the technician..."/>
+                <footer>
+                    <button name="action_schedule" type="object" string="Schedule" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>
