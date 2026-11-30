@@ -1,5 +1,9 @@
 # **Schedule Field Service Visits from the Customer**
 
+<img src="static/description/banner.png" width="100%" alt="Banner">
+
+**Author**: [Ganemo](https://www.ganemo.com)
+
 ## Overview
 
 **fsm_partner_schedule_visit** is an Odoo 19 module for Field Service teams. It adds a
@@ -25,6 +29,21 @@ form with "Recurrent" ticked and the title pre-filled.
 | **No duplicates by mistake** | If the customer already has recurring visits in progress, the dialog warns and opens them. |
 | **Bilingual** | English + Spanish (`i18n/es.po`). |
 
+## Configuration
+
+Nothing to configure. Recurring visits need **Recurring Tasks** enabled on the Field Service project
+(*Project → Configuration → Projects → Settings*). A Project administrator gets it enabled by the dialog on the
+first recurring visit; any other user is warned before confirming.
+
+## Usage
+
+1. Open a contact and click **Schedule Visit** (Field Service users). The button shows the next open visit.
+2. Check the pre-filled **Visit Address**, **Title** and **Project**; choose the **Technicians**, **Start** and
+   **Duration**.
+3. Choose the **Frequency**. On weekly frequencies tick the **days** (e.g. Mon and Thu); set **Repeat Until**.
+4. Click **Schedule**: the task opens (several days: the list of the visits created). Closing a visit creates the
+   next one with the same technicians and address.
+
 ## What it does not do
 
 - It does not change the native task form, the recurrence engine or the planning views.
@@ -41,11 +60,13 @@ Part of the Ganemo product **Seguimiento de visitas de Servicio de Campo** (with
 
 ## Manifest
 
-- Version `19.0.1.0.0`, license OPL-1.
+- Version `19.0.1.0.0`, license OPL-1, price USD 69 (Odoo Apps).
 - Depends on `industry_fsm` (Odoo Enterprise).
 - Branches: `19-dev` (development) and `19.0` (stable, customer production).
 
 ## Cross-references
 
+- Module convention (org, branches, path): `odoopartners/agent-stack/awac.yml#repos`
+  (`module_convention`).
 - Field Service configuration and technician flow: `ganemo/odoo-project/servicio-de-campo/` in Blenau
   (repo `getGanemo/docs-odoo-project`).

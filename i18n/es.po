@@ -1,5 +1,8 @@
 # Translation of fsm_partner_schedule_visit to Spanish
+# . module: fsm_partner_schedule_visit
 # Copyright (C) 2026 Ganemo
+# This file is distributed under the same license as the fsm_partner_schedule_visit package.
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Module fsm_partner_schedule_visit 19.0\n"
@@ -16,6 +19,7 @@ msgstr ""
 #. module: fsm_partner_schedule_visit
 #. odoo-python
 #: code:addons/fsm_partner_schedule_visit/wizard/fsm_schedule_visit_wizard.py:0
+#, python-format
 msgid "%(partner)s - Visit"
 msgstr "%(partner)s - Visita"
 
@@ -51,19 +55,34 @@ msgid "Company"
 msgstr "Compañía"
 
 #. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__company_id
+msgid "Company of the visit; only its Field Service projects can be chosen."
+msgstr ""
+"Compañía de la visita; solo se pueden elegir sus proyectos de servicio "
+"externo."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__commercial_partner_id
+msgid ""
+"Company the customer belongs to; the visit address must be one of its "
+"contacts or addresses."
+msgstr ""
+"Empresa a la que pertenece el cliente; la dirección de la visita debe ser "
+"uno de sus contactos o direcciones."
+
+#. module: fsm_partner_schedule_visit
 #: model:ir.model,name:fsm_partner_schedule_visit.model_res_partner
 msgid "Contact"
 msgstr "Contacto"
 
 #. module: fsm_partner_schedule_visit
-#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__create_uid
-msgid "Created by"
-msgstr "Creado por"
-
-#. module: fsm_partner_schedule_visit
-#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__create_date
-msgid "Created on"
-msgstr "Creado el"
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__partner_id
+msgid ""
+"Contact the dialog was opened from. The visit address can be this contact or"
+" any address of the same customer."
+msgstr ""
+"Contacto desde el que se abrió la ventana. La dirección de la visita puede "
+"ser este contacto o cualquier dirección del mismo cliente."
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields.selection,name:fsm_partner_schedule_visit.selection__fsm_schedule_visit_wizard__frequency__custom
@@ -71,9 +90,31 @@ msgid "Custom"
 msgstr "Personalizada"
 
 #. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__repeat_interval
+msgid ""
+"Custom frequency: number of days, weeks, months or years between two visits."
+msgstr ""
+"Frecuencia personalizada: número de días, semanas, meses o años entre dos "
+"visitas."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__repeat_unit
+msgid "Custom frequency: unit of the interval between two visits."
+msgstr "Frecuencia personalizada: unidad del intervalo entre dos visitas."
+
+#. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__partner_id
 msgid "Customer"
 msgstr "Cliente"
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__planned_date_begin
+msgid ""
+"Date and time of the first visit. On weekly recurrences, each chosen day "
+"starts on the first such day from this date, at this time."
+msgstr ""
+"Fecha y hora de la primera visita. En las recurrencias semanales, cada día "
+"elegido empieza el primer día así a partir de esta fecha, a esta hora."
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields.selection,name:fsm_partner_schedule_visit.selection__fsm_schedule_visit_wizard__repeat_unit__day
@@ -84,12 +125,6 @@ msgstr "Días"
 #: model_terms:ir.ui.view,arch_db:fsm_partner_schedule_visit.fsm_schedule_visit_wizard_view_form
 msgid "Discard"
 msgstr "Descartar"
-
-#. module: fsm_partner_schedule_visit
-#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__display_name
-#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_res_partner__display_name
-msgid "Display Name"
-msgstr "Nombre para mostrar"
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__duration
@@ -127,9 +162,27 @@ msgid "Existing Visit Count"
 msgstr "Número de visitas existentes"
 
 #. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__project_id
+msgid ""
+"Field Service project of the task. By default, the first Field Service "
+"project of the company."
+msgstr ""
+"Proyecto de servicio externo de la tarea. Por defecto, el primer proyecto de"
+" servicio externo de la compañía."
+
+#. module: fsm_partner_schedule_visit
 #: model:ir.model.fields.selection,name:fsm_partner_schedule_visit.selection__fsm_schedule_visit_wizard__repeat_type__forever
 msgid "Forever"
 msgstr "Para siempre"
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__repeat_type
+msgid ""
+"Forever: the visits repeat until the recurrence is stopped. Until: no visit "
+"after the end date."
+msgstr ""
+"Para siempre: las visitas se repiten hasta que se detenga la recurrencia. "
+"Hasta: ninguna visita después de la fecha de fin."
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__frequency
@@ -142,10 +195,22 @@ msgid "Fri"
 msgstr "Vie"
 
 #. module: fsm_partner_schedule_visit
-#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__id
-#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_res_partner__id
-msgid "ID"
-msgstr "ID"
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__frequency
+msgid ""
+"How often the visit repeats. Recurring visits use the native task "
+"recurrence: the next visit is created when the current one is closed."
+msgstr ""
+"Cada cuánto se repite la visita. Las visitas recurrentes usan la recurrencia"
+" nativa de tareas: la siguiente visita se crea al cerrar la actual."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__description
+msgid ""
+"Instructions copied to the description of the task (and of the following "
+"recurring visits)."
+msgstr ""
+"Instrucciones que se copian en la descripción de la tarea (y de las "
+"siguientes visitas recurrentes)."
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__is_weekly
@@ -153,14 +218,13 @@ msgid "Is Weekly"
 msgstr "Es semanal"
 
 #. module: fsm_partner_schedule_visit
-#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__write_uid
-msgid "Last Updated by"
-msgstr "Última actualización por"
-
-#. module: fsm_partner_schedule_visit
-#: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__write_date
-msgid "Last Updated on"
-msgstr "Última actualización el"
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__repeat_until
+msgid ""
+"Last day a recurring visit can be scheduled. It must be after the first "
+"visit."
+msgstr ""
+"Último día en que se puede programar una visita recurrente. Debe ser "
+"posterior a la primera visita."
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__mon
@@ -189,6 +253,24 @@ msgid "Notes for the technician..."
 msgstr "Notas para el técnico..."
 
 #. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__existing_visit_count
+msgid ""
+"Number of open recurring Field Service visits of the customer and its "
+"addresses."
+msgstr ""
+"Número de visitas recurrentes de servicio externo abiertas del cliente y sus"
+" direcciones."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__visits_per_period
+msgid ""
+"Number of recurring visits the dialog will schedule (one per chosen day on "
+"weekly recurrences)."
+msgstr ""
+"Número de visitas recurrentes que programará la ventana (una por día elegido"
+" en las recurrencias semanales)."
+
+#. module: fsm_partner_schedule_visit
 #: model_terms:ir.ui.view,arch_db:fsm_partner_schedule_visit.fsm_schedule_visit_wizard_view_form
 msgid "On"
 msgstr "Los días"
@@ -206,6 +288,13 @@ msgstr ""
 #: model:ir.model.fields.selection,name:fsm_partner_schedule_visit.selection__fsm_schedule_visit_wizard__frequency__once
 msgid "One-time visit"
 msgstr "Visita única"
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__existing_visit_ids
+msgid "Open recurring Field Service visits of the customer and its addresses."
+msgstr ""
+"Visitas recurrentes de servicio externo abiertas del cliente y sus "
+"direcciones."
 
 #. module: fsm_partner_schedule_visit
 #: model_terms:ir.ui.view,arch_db:fsm_partner_schedule_visit.fsm_schedule_visit_wizard_view_form
@@ -323,6 +412,24 @@ msgid "Technicians"
 msgstr "Técnicos"
 
 #. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__user_ids
+msgid ""
+"Technicians assigned to the visit. Leave empty to assign it later; recurring"
+" visits keep them."
+msgstr ""
+"Técnicos asignados a la visita. Déjelo vacío para asignarla después; las "
+"visitas recurrentes los conservan."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__can_enable_recurrence
+msgid ""
+"The current user is a Project administrator, so the dialog can enable "
+"recurring tasks on the project."
+msgstr ""
+"El usuario actual es administrador de Proyecto, así que la ventana puede "
+"activar las tareas recurrentes en el proyecto."
+
+#. module: fsm_partner_schedule_visit
 #. odoo-python
 #: code:addons/fsm_partner_schedule_visit/wizard/fsm_schedule_visit_wizard.py:0
 msgid "The duration of the visit must be greater than zero."
@@ -338,6 +445,7 @@ msgstr ""
 #. module: fsm_partner_schedule_visit
 #. odoo-python
 #: code:addons/fsm_partner_schedule_visit/wizard/fsm_schedule_visit_wizard.py:0
+#, python-format
 msgid ""
 "The project \"%(project)s\" does not allow recurring tasks. Ask a Project "
 "administrator to enable \"Recurring Tasks\" in its settings, or schedule a "
@@ -348,8 +456,23 @@ msgstr ""
 "configuración, o programe una visita única."
 
 #. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__project_allows_recurrence
+msgid "The project allows recurring tasks (project setting \"Recurring Tasks\")."
+msgstr ""
+"El proyecto permite tareas recurrentes (ajuste del proyecto \"Tareas "
+"recurrentes\")."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__is_weekly
+msgid "The recurrence is counted in weeks, so the days of the week apply."
+msgstr ""
+"La recurrencia se cuenta en semanas, así que se aplican los días de la "
+"semana."
+
+#. module: fsm_partner_schedule_visit
 #. odoo-python
 #: code:addons/fsm_partner_schedule_visit/wizard/fsm_schedule_visit_wizard.py:0
+#, python-format
 msgid ""
 "The visit address must be %(customer)s or one of its contacts or addresses."
 msgstr ""
@@ -383,6 +506,15 @@ msgid "Title"
 msgstr "Título"
 
 #. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__name
+msgid ""
+"Title of the Field Service task. By default \"<Visit address> - Visit\"; it "
+"can be changed."
+msgstr ""
+"Título de la tarea de servicio externo. Por defecto \"<Dirección de la "
+"visita> - Visita\"; se puede cambiar."
+
+#. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__tue
 msgid "Tue"
 msgstr "Mar"
@@ -396,6 +528,69 @@ msgstr "Hasta"
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__address_id
 msgid "Visit Address"
 msgstr "Dirección de la visita"
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__fri
+msgid ""
+"Visit on Fridays (weekly recurrences only). Each chosen day gets its own "
+"recurring visit."
+msgstr ""
+"Visitar los viernes (solo recurrencias semanales). Cada día elegido tiene su"
+" propia visita recurrente."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__mon
+msgid ""
+"Visit on Mondays (weekly recurrences only). Each chosen day gets its own "
+"recurring visit."
+msgstr ""
+"Visitar los lunes (solo recurrencias semanales). Cada día elegido tiene su "
+"propia visita recurrente."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__sat
+msgid ""
+"Visit on Saturdays (weekly recurrences only). Each chosen day gets its own "
+"recurring visit."
+msgstr ""
+"Visitar los sábados (solo recurrencias semanales). Cada día elegido tiene su"
+" propia visita recurrente."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__sun
+msgid ""
+"Visit on Sundays (weekly recurrences only). Each chosen day gets its own "
+"recurring visit."
+msgstr ""
+"Visitar los domingos (solo recurrencias semanales). Cada día elegido tiene "
+"su propia visita recurrente."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__thu
+msgid ""
+"Visit on Thursdays (weekly recurrences only). Each chosen day gets its own "
+"recurring visit."
+msgstr ""
+"Visitar los jueves (solo recurrencias semanales). Cada día elegido tiene su "
+"propia visita recurrente."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__tue
+msgid ""
+"Visit on Tuesdays (weekly recurrences only). Each chosen day gets its own "
+"recurring visit."
+msgstr ""
+"Visitar los martes (solo recurrencias semanales). Cada día elegido tiene su "
+"propia visita recurrente."
+
+#. module: fsm_partner_schedule_visit
+#: model:ir.model.fields,help:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__wed
+msgid ""
+"Visit on Wednesdays (weekly recurrences only). Each chosen day gets its own "
+"recurring visit."
+msgstr ""
+"Visitar los miércoles (solo recurrencias semanales). Cada día elegido tiene "
+"su propia visita recurrente."
 
 #. module: fsm_partner_schedule_visit
 #: model:ir.model.fields,field_description:fsm_partner_schedule_visit.field_fsm_schedule_visit_wizard__visits_per_period

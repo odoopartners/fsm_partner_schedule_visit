@@ -31,8 +31,13 @@ class FsmScheduleVisitWizard(models.TransientModel):
     def _default_planned_date_begin(self):
         return fields.Datetime.now().replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
 
-    partner_id = fields.Many2one('res.partner', string='Customer', required=True, readonly=True)
-    commercial_partner_id = fields.Many2one(related='partner_id.commercial_partner_id')
+    partner_id = fields.Many2one(
+        'res.partner', string='Customer', required=True, readonly=True,
+        help="Contact the dialog was opened from. The visit address can be this contact or any address "
+             "of the same customer.")
+    commercial_partner_id = fields.Many2one(
+        related='partner_id.commercial_partner_id',
+        help="Company the customer belongs to; the visit address must be one of its contacts or addresses.")
     address_id = fields.Many2one(
         'res.partner', string='Visit Address', required=True,
         compute='_compute_address_id', store=True, readonly=False, precompute=True,
@@ -40,18 +45,26 @@ class FsmScheduleVisitWizard(models.TransientModel):
         help="Where the technician goes: the customer itself or one of its contacts or addresses. "
              "Navigation and geofencing use this address.",
     )
-    name = fields.Char(string='Title', required=True, compute='_compute_name', store=True, readonly=False,
-                       precompute=True)
-    company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company)
+    name = fields.Char(
+        string='Title', required=True, compute='_compute_name', store=True, readonly=False, precompute=True,
+        help="Title of the Field Service task. By default \"<Visit address> - Visit\"; it can be changed.")
+    company_id = fields.Many2one(
+        'res.company', required=True, default=lambda self: self.env.company,
+        help="Company of the visit; only its Field Service projects can be chosen.")
     project_id = fields.Many2one(
         'project.project', string='Project', required=True, default=_default_project_id,
         domain="[('is_fsm', '=', True), ('company_id', 'in', [False, company_id])]",
+        help="Field Service project of the task. By default, the first Field Service project of the company.",
     )
     user_ids = fields.Many2many(
         'res.users', string='Technicians',
         domain="[('share', '=', False), ('active', '=', True)]",
+        help="Technicians assigned to the visit. Leave empty to assign it later; recurring visits keep them.",
     )
-    planned_date_begin = fields.Datetime(string='Start', required=True, default=_default_planned_date_begin)
+    planned_date_begin = fields.Datetime(
+        string='Start', required=True, default=_default_planned_date_begin,
+        help="Date and time of the first visit. On weekly recurrences, each chosen day starts on the first "
+             "such day from this date, at this time.")
     duration = fields.Float(string='Duration', required=True, default=1.0, help="Planned duration in hours.")
     frequency = fields.Selection([
         ('once', 'One-time visit'),
@@ -59,34 +72,64 @@ class FsmScheduleVisitWizard(models.TransientModel):
         ('biweekly', 'Every 2 weeks'),
         ('monthly', 'Every month'),
         ('custom', 'Custom'),
-    ], string='Frequency', required=True, default='once')
-    repeat_interval = fields.Integer(string='Repeat Every', default=1)
+    ], string='Frequency', required=True, default='once',
+        help="How often the visit repeats. Recurring visits use the native task recurrence: the next visit is "
+             "created when the current one is closed.")
+    repeat_interval = fields.Integer(
+        string='Repeat Every', default=1,
+        help="Custom frequency: number of days, weeks, months or years between two visits.")
     repeat_unit = fields.Selection([
         ('day', 'Days'),
         ('week', 'Weeks'),
         ('month', 'Months'),
         ('year', 'Years'),
-    ], string='Repeat Unit', default='week')
+    ], string='Repeat Unit', default='week',
+        help="Custom frequency: unit of the interval between two visits.")
     repeat_type = fields.Selection([
         ('forever', 'Forever'),
         ('until', 'Until'),
-    ], string='Repeat Until', default='forever')
-    repeat_until = fields.Date(string='End Date')
-    mon = fields.Boolean(string='Mon', compute='_compute_weekdays', store=True, readonly=False, precompute=True)
-    tue = fields.Boolean(string='Tue', compute='_compute_weekdays', store=True, readonly=False, precompute=True)
-    wed = fields.Boolean(string='Wed', compute='_compute_weekdays', store=True, readonly=False, precompute=True)
-    thu = fields.Boolean(string='Thu', compute='_compute_weekdays', store=True, readonly=False, precompute=True)
-    fri = fields.Boolean(string='Fri', compute='_compute_weekdays', store=True, readonly=False, precompute=True)
-    sat = fields.Boolean(string='Sat', compute='_compute_weekdays', store=True, readonly=False, precompute=True)
-    sun = fields.Boolean(string='Sun', compute='_compute_weekdays', store=True, readonly=False, precompute=True)
-    is_weekly = fields.Boolean(compute='_compute_is_weekly')
-    visits_per_period = fields.Integer(compute='_compute_is_weekly')
-    description = fields.Html(string='Notes for the technician')
+    ], string='Repeat Until', default='forever',
+        help="Forever: the visits repeat until the recurrence is stopped. Until: no visit after the end date.")
+    repeat_until = fields.Date(
+        string='End Date',
+        help="Last day a recurring visit can be scheduled. It must be after the first visit.")
+    mon = fields.Boolean(string='Mon', compute='_compute_weekdays', store=True, readonly=False, precompute=True,
+        help="Visit on Mondays (weekly recurrences only). Each chosen day gets its own recurring visit.")
+    tue = fields.Boolean(string='Tue', compute='_compute_weekdays', store=True, readonly=False, precompute=True,
+        help="Visit on Tuesdays (weekly recurrences only). Each chosen day gets its own recurring visit.")
+    wed = fields.Boolean(string='Wed', compute='_compute_weekdays', store=True, readonly=False, precompute=True,
+        help="Visit on Wednesdays (weekly recurrences only). Each chosen day gets its own recurring visit.")
+    thu = fields.Boolean(string='Thu', compute='_compute_weekdays', store=True, readonly=False, precompute=True,
+        help="Visit on Thursdays (weekly recurrences only). Each chosen day gets its own recurring visit.")
+    fri = fields.Boolean(string='Fri', compute='_compute_weekdays', store=True, readonly=False, precompute=True,
+        help="Visit on Fridays (weekly recurrences only). Each chosen day gets its own recurring visit.")
+    sat = fields.Boolean(string='Sat', compute='_compute_weekdays', store=True, readonly=False, precompute=True,
+        help="Visit on Saturdays (weekly recurrences only). Each chosen day gets its own recurring visit.")
+    sun = fields.Boolean(string='Sun', compute='_compute_weekdays', store=True, readonly=False, precompute=True,
+        help="Visit on Sundays (weekly recurrences only). Each chosen day gets its own recurring visit.")
+    is_weekly = fields.Boolean(
+        compute='_compute_is_weekly',
+        help="The recurrence is counted in weeks, so the days of the week apply.")
+    visits_per_period = fields.Integer(
+        compute='_compute_is_weekly',
+        help="Number of recurring visits the dialog will schedule (one per chosen day on weekly recurrences).")
+    description = fields.Html(
+        string='Notes for the technician',
+        help="Instructions copied to the description of the task (and of the following recurring visits).")
 
-    project_allows_recurrence = fields.Boolean(related='project_id.allow_recurring_tasks')
-    can_enable_recurrence = fields.Boolean(compute='_compute_can_enable_recurrence')
-    existing_visit_ids = fields.Many2many('project.task', compute='_compute_existing_visit_ids')
-    existing_visit_count = fields.Integer(compute='_compute_existing_visit_ids')
+    project_allows_recurrence = fields.Boolean(
+        related='project_id.allow_recurring_tasks',
+        help="The project allows recurring tasks (project setting \"Recurring Tasks\").")
+    can_enable_recurrence = fields.Boolean(
+        compute='_compute_can_enable_recurrence',
+        help="The current user is a Project administrator, so the dialog can enable recurring tasks on "
+             "the project.")
+    existing_visit_ids = fields.Many2many(
+        'project.task', compute='_compute_existing_visit_ids',
+        help="Open recurring Field Service visits of the customer and its addresses.")
+    existing_visit_count = fields.Integer(
+        compute='_compute_existing_visit_ids',
+        help="Number of open recurring Field Service visits of the customer and its addresses.")
 
     @api.depends('partner_id')
     def _compute_address_id(self):
